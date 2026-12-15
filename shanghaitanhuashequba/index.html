@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上海探花社区_上海同城生活交流_本地兴趣社群推荐</title>
+<meta name="description" content="上海探花社区是面向上海本地的同城生活交流平台，汇聚城市漫游、兴趣社群、邻里互助与线下活动资讯，让每一次相遇都真实而有温度。">
+<meta name="keywords" content="上海探花社区,上海同城,上海本地生活,同城交流,兴趣社群">
+<meta name="author" content="上海探花社区">
+<meta property="og:title" content="上海探花社区_上海同城生活交流_本地兴趣社群推荐">
+<meta property="og:description" content="上海探花社区，连接城市里有想法的人，分享上海本地生活、兴趣小组与线下活动。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.shanghaitanhua.example/">
+<style>
+:root{
+  --brand:#0f6f72;
+  --brand-2:#12897f;
+  --brand-dark:#0a4b4f;
+  --ink:#182b2d;
+  --ink-2:#425a5c;
+  --line:#dbe7e6;
+  --bg:#f4f8f7;
+  --card:#ffffff;
+  --accent:#e8a13a;
+  --radius:16px;
+  --shadow:0 6px 24px rgba(16,66,66,.08);
+  --maxw:1160px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{color:var(--brand-2)}
+button{font:inherit;cursor:pointer}
+ul{list-style:none;margin:0;padding:0}
+h1,h2,h3,h4{margin:0 0 .6em;line-height:1.3;font-weight:700}
+h1{font-size:clamp(1.7rem,4.4vw,2.7rem)}
+h2{font-size:clamp(1.35rem,3vw,1.95rem)}
+h3{font-size:clamp(1.08rem,2vw,1.25rem)}
+p{margin:0 0 1em}
+.wrap{width:min(92%,var(--maxw));margin-inline:auto}
+
+/* ---------- Top bar ---------- */
+.topbar{
+  background:var(--brand-dark);color:#d9ecea;font-size:.85rem;
+}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.45rem 0;flex-wrap:wrap}
+.topbar a{color:#d9ecea}
+.topbar .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#42d6bd;margin-right:.45rem;vertical-align:middle;animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ---------- Header ---------- */
+header.site{
+  position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.12rem;letter-spacing:.02em;color:var(--brand-dark)}
+.logo .mark{
+  width:38px;height:38px;border-radius:11px;flex:none;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:800;
+  box-shadow:0 4px 12px rgba(15,111,114,.32);
+}
+.logo small{display:block;font-weight:500;font-size:.7rem;color:var(--ink-2);letter-spacing:.08em}
+nav.main-nav ul{display:flex;gap:.35rem;align-items:center}
+nav.main-nav a{
+  display:block;padding:.45rem .8rem;border-radius:9px;font-size:.94rem;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+nav.main-nav a:hover,nav.main-nav a:focus-visible{background:#e7f2f1;color:var(--brand-dark);outline:none}
+nav.main-nav a.active{background:var(--brand);color:#fff}
+.menu-btn{
+  display:none;border:1px solid var(--line);background:#fff;border-radius:10px;
+  width:44px;height:42px;padding:0;position:relative;
+}
+.menu-btn span{position:absolute;left:11px;right:11px;height:2px;background:var(--brand-dark);border-radius:2px;transition:.25s}
+.menu-btn span:nth-child(1){top:13px}
+.menu-btn span:nth-child(2){top:20px}
+.menu-btn span:nth-child(3){top:27px}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(120deg,#0a4b4f 0%,#0f6f72 48%,#159a8c 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(255,255,255,.18),transparent 46%),
+             radial-gradient(circle at 8% 92%,rgba(232,161,58,.22),transparent 44%);
+  pointer-events:none;
+}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;padding:3.4rem 0 3.6rem}
+.hero h1{color:#fff;margin-bottom:.5em}
+.hero .kicker{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;letter-spacing:.14em;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.32rem .85rem;border-radius:999px;margin-bottom:1.1rem;
+}
+.hero p.lead{font-size:1.03rem;color:#dff0ee;max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;border-radius:11px;padding:.7rem 1.35rem;
+  font-weight:600;font-size:.95rem;border:1px solid transparent;transition:.22s;
+}
+.btn-primary{background:var(--accent);color:#2a1a00;box-shadow:0 8px 22px rgba(232,161,58,.34)}
+.btn-primary:hover{background:#f0b158;color:#2a1a00;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);color:#fff}
+.btn:focus-visible{outline:3px solid #ffd28a;outline-offset:2px}
+
+.hero-stats{display:flex;gap:1.6rem;margin-top:2rem;flex-wrap:wrap}
+.hero-stats div{border-left:2px solid rgba(255,255,255,.35);padding-left:.9rem}
+.hero-stats b{display:block;font-size:1.5rem;line-height:1.2}
+.hero-stats span{font-size:.8rem;color:#c7e4e1}
+
+.hero-visual{position:relative}
+.hero-visual img{
+  border-radius:20px;box-shadow:0 24px 50px rgba(0,0,0,.28);
+  aspect-ratio:4/3;object-fit:cover;border:4px solid rgba(255,255,255,.18);
+}
+.float-tag{
+  position:absolute;bottom:-14px;left:-14px;background:#fff;color:var(--ink);
+  border-radius:14px;padding:.65rem .95rem;font-size:.82rem;box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:.55rem;max-width:230px;
+}
+.float-tag i{width:9px;height:9px;border-radius:50%;background:#2ec4a8;flex:none}
+
+/* ---------- Sections ---------- */
+section{padding:3.4rem 0}
+.section-head{max-width:660px;margin-bottom:2rem}
+.section-head .eyebrow{
+  font-size:.78rem;letter-spacing:.18em;color:var(--brand-2);font-weight:700;
+  text-transform:uppercase;margin-bottom:.5rem;
+}
+.section-head p{color:var(--ink-2);margin-bottom:0}
+
+/* Pillars */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.pillar{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem 1.3rem;transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.pillar:hover,.pillar:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#b9d9d6}
+.pillar .num{
+  width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+  background:#e7f2f1;color:var(--brand);font-weight:800;margin-bottom:.9rem;
+}
+.pillar h3{margin-bottom:.35em}
+.pillar p{font-size:.9rem;color:var(--ink-2);margin:0}
+
+/* Filter + cards */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;
+  margin-bottom:1.5rem;
+}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.4rem .95rem;font-size:.86rem;color:var(--ink-2);transition:.2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 14px rgba(15,111,114,.28)}
+.chip:focus-visible{outline:3px solid #9fd8d2;outline-offset:2px}
+.search-box{display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:11px;padding:.35rem .35rem .35rem .85rem}
+.search-box input{border:none;outline:none;font:inherit;font-size:.9rem;padding:.35rem 0;width:min(220px,52vw);color:var(--ink);background:transparent}
+.search-box input::placeholder{color:#8ba3a3}
+.search-box button{background:var(--brand);color:#fff;border:none;border-radius:8px;padding:.42rem .85rem;font-size:.85rem}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card-media{position:relative;overflow:hidden;aspect-ratio:16/10;background:#e7f2f1}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card-media img{transform:scale(1.06)}
+.badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(10,75,79,.88);color:#fff;
+  font-size:.72rem;padding:.24rem .62rem;border-radius:999px;letter-spacing:.04em;
+}
+.card-body{padding:1.05rem 1.1rem 1.15rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-size:1.03rem;margin-bottom:.4em}
+.card-body p{font-size:.87rem;color:var(--ink-2);margin-bottom:.9rem}
+.card-meta{font-size:.78rem;color:#7a9294;margin-bottom:.7rem}
+.card-actions{display:flex;gap:.5rem;align-items:center;margin-top:auto;flex-wrap:wrap}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);
+  background:#fff;border-radius:9px;padding:.32rem .68rem;font-size:.8rem;color:var(--ink-2);transition:.2s;
+}
+.icon-btn:hover{border-color:var(--brand-2);color:var(--brand-dark);background:#f3faf9}
+.icon-btn:focus-visible{outline:3px solid #9fd8d2;outline-offset:2px}
+.icon-btn.liked{background:#fdf1e0;border-color:var(--accent);color:#a96c0c}
+.icon-btn.saved{background:#e7f2f1;border-color:var(--brand);color:var(--brand-dark)}
+.link-btn{background:none;border:none;color:var(--brand-2);font-size:.8rem;padding:.32rem 0;text-decoration:underline}
+
+/* Filter feedback */
+.filter-feedback{
+  font-size:.86rem;color:var(--ink-2);background:#e7f2f1;border-left:3px solid var(--brand-2);
+  padding:.55rem .9rem;border-radius:0 10px 10px 0;margin-bottom:1.2rem;display:none;
+}
+.filter-feedback.show{display:block}
+
+/* Timeline */
+.timeline{border-left:2px solid var(--line);margin-left:.6rem;padding-left:1.6rem}
+.timeline li{position:relative;padding-bottom:1.7rem}
+.timeline li::before{
+  content:"";position:absolute;left:-2.1rem;top:.45rem;width:12px;height:12px;border-radius:50%;
+  background:var(--brand-2);box-shadow:0 0 0 4px #dceeed;
+}
+.timeline time{display:inline-block;font-size:.78rem;color:var(--brand-2);font-weight:700;letter-spacing:.05em}
+.timeline h3{font-size:1rem;margin:.25em 0 .3em}
+.timeline p{font-size:.88rem;color:var(--ink-2);margin:0}
+
+/* Split section */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center}
+.split img{border-radius:20px;box-shadow:var(--shadow);aspect-ratio:5/4;object-fit:cover}
+.check-list li{position:relative;padding-left:1.7rem;margin-bottom:.7rem;font-size:.93rem;color:var(--ink-2)}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:0;color:var(--brand-2);font-weight:800;
+}
+.check-list strong{color:var(--ink)}
+
+/* Quote / FAQ */
+.faq{display:grid;gap:.7rem}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.1rem;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  font-weight:600;font-size:.97rem;color:var(--ink);
+}
+.faq-q:hover{background:#f3faf9}
+.faq-q:focus-visible{outline:3px solid #9fd8d2;outline-offset:-3px}
+.faq-q .plus{color:var(--brand-2);font-size:1.15rem;transition:transform .25s;flex:none}
+.faq-q[aria-expanded="true"] .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;padding:0 1.1rem}
+.faq-a p{padding:.2rem 0 1rem;font-size:.9rem;color:var(--ink-2);margin:0}
+
+/* Community band */
+.band{
+  background:linear-gradient(115deg,#0a4b4f,#0f6f72);
+  color:#fff;border-radius:22px;padding:2.6rem 2rem;
+  display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;
+}
+.band h2{color:#fff}
+.band p{color:#cde6e3}
+.band-form{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.1rem}
+.band-form input{
+  flex:1 1 200px;border:none;border-radius:11px;padding:.78rem 1rem;font:inherit;font-size:.92rem;
+  background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);
+}
+.band-form input::placeholder{color:#bfdcda}
+.band-form input:focus{outline:2px solid #ffd28a;background:rgba(255,255,255,.2)}
+.band-note{font-size:.8rem;color:#a9cfcc;margin-top:.7rem}
+.band-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.band-stats div{background:rgba(255,255,255,.1);border-radius:14px;padding:1rem;text-align:center}
+.band-stats b{display:block;font-size:1.35rem}
+.band-stats span{font-size:.78rem;color:#bfdcda}
+
+/* Footer */
+footer.site{background:#08292c;color:#a9c6c4;padding:3rem 0 1.4rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:2rem}
+footer.site h4{color:#fff;font-size:.98rem;margin-bottom:.9rem}
+footer.site a{color:#a9c6c4;font-size:.87rem;display:block;padding:.2rem 0}
+footer.site a:hover{color:#7fe0d0}
+footer.site p{font-size:.87rem;line-height:1.8}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.13);margin-top:2rem;padding-top:1.1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;
+}
+
+/* Toast / Back-to-top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);opacity:0;
+  background:#0a4b4f;color:#fff;padding:.7rem 1.2rem;border-radius:11px;font-size:.88rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);pointer-events:none;transition:.28s;z-index:200;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.05rem;box-shadow:0 8px 22px rgba(15,111,114,.36);
+  opacity:0;visibility:hidden;transition:.28s;z-index:120;
+}
+.to-top.show{opacity:1;visibility:visible}
+.to-top:hover{background:var(--brand-dark)}
+
+/* Modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(8,41,44,.55);display:none;place-items:center;z-index:150;padding:1rem;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:#fff;border-radius:18px;max-width:420px;width:100%;padding:1.6rem;
+  box-shadow:0 30px 60px rgba(0,0,0,.3);animation:pop .22s ease;
+}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h3{margin-bottom:.4rem}
+.modal p{font-size:.9rem;color:var(--ink-2)}
+.modal .close-row{text-align:right;margin-top:1rem}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .pillars{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .hero .wrap{grid-template-columns:1fr;gap:2rem;padding:2.6rem 0}
+  .hero-visual{max-width:520px}
+  .float-tag{left:auto;right:8px;bottom:-12px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .band{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  nav.main-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;padding:.5rem .9rem 1rem;
+  }
+  nav.main-nav.open{display:block}
+  nav.main-nav ul{flex-direction:column;align-items:stretch;gap:.15rem}
+  nav.main-nav a{padding:.7rem .8rem;border-radius:9px}
+  .menu-btn{display:block}
+  .section-head{margin-bottom:1.4rem}
+  section{padding:2.4rem 0}
+  .split{grid-template-columns:1fr;gap:1.6rem}
+  .band{padding:1.9rem 1.3rem}
+  .band-stats{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .pillars{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .hero-stats{gap:1rem}
+  .hero-stats b{font-size:1.25rem}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .search-box input{width:100%}
+  .search-box{flex:1}
+  .footer-grid{grid-template-columns:1fr}
+  .topbar .wrap{font-size:.78rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span><span class="dot"></span>上海探花社区 · 今日活跃同城话题 128 条</span>
+    <span><a href="#join">新人入群指南</a> ｜ <a href="#faq">常见问题</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top" aria-label="上海探花社区首页">
+      <span class="mark" aria-hidden="true">探</span>
+      <span>上海探花社区<small>SHANGHAI TANHUA COMMUNITY</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="展开或收起导航菜单" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#pillars">社区亮点</a></li>
+        <li><a href="#topics">同城话题</a></li>
+        <li><a href="#events">活动日历</a></li>
+        <li><a href="#join">加入方式</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <span class="kicker">上海本地 · 同城生活交流平台</span>
+        <h1 id="hero-title">上海探花社区：把同城的热闹，聊成真实的相遇</h1>
+        <p class="lead">
+          「探花」取自漫步城市、寻访好去处之意。上海探花社区面向在上海生活、工作、求学的朋友，
+          用兴趣标签连接街区漫游、城市观察、摄影、咖啡、运动和邻里互助，让线上讨论自然延伸到线下见面。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#topics">浏览今日话题</a>
+          <a class="btn btn-ghost" href="#join">如何加入社区</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>42,600+</b><span>注册成员</span></div>
+          <div><b>1,380+</b><span>已结束活动</span></div>
+          <div><b>16</b><span>行政区覆盖</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=900&q=80"
+             alt="上海街区的傍晚天际线，上海探花社区成员常在城市漫步活动中拍摄的景色" loading="eager" width="900" height="675">
+        <div class="float-tag"><i aria-hidden="true"></i><span>本周新开 6 个本地兴趣小组</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pillars" aria-labelledby="pillars-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Why Tanhua</div>
+        <h2 id="pillars-title">为什么大家愿意留在上海探花社区</h2>
+        <p>一个同城社区能否长久，取决于它是否真正帮人解决"在这座城市怎么生活得更好"的问题。我们围绕真实需求搭建了四层支撑。</p>
+      </div>
+      <div class="pillars">
+        <article class="pillar">
+          <div class="num" aria-hidden="true">01</div>
+          <h3>真实身份与街区认证</h3>
+          <p>成员可完成所在街区的属地认证，讨论同城话题时更容易找到住在附近的邻居，减少无效寒暄与陌生冒扰。</p>
+        </article>
+        <article class="pillar">
+          <div class="num" aria-hidden="true">02</div>
+          <h3>兴趣标签而非泛泛闲聊</h3>
+          <p>从不做无边界的闲聊广场。城市摄影、老建筑故事、骑行、菜市场、独立书店、社区志愿等标签，让内容天然贴近个人兴趣。</p>
+        </article>
+        <article class="pillar">
+          <div class="num" aria-hidden="true">03</div>
+          <h3>线上讨论落到线下活动</h3>
+          <p>每个话题小组都可以发起小规模线下探访，人数克制、主题明确，平均规模控制在 8 至 20 人之间。</p>
+        </article>
+        <article class="pillar">
+          <div class="num" aria-hidden="true">04</div>
+          <h3>内容沉淀与邻里互助</h3>
+          <p>活动记录、路线笔记、店铺观察都会长期沉淀在社区内，形成可被反复查阅的上海本地生活资料库。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="topics" aria-labelledby="topics-title" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Live Topics</div>
+        <h2 id="topics-title">上海探花社区今日同城话题</h2>
+        <p>用标签筛选话题，或直接搜索关键词。下方的点赞与收藏状态会在当前页面即时反馈，方便你标记感兴趣的内容。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" id="chipGroup" role="group" aria-label="话题标签筛选">
+          <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" data-filter="city" aria-pressed="false">城市漫游</button>
+          <button class="chip" data-filter="photo" aria-pressed="false">摄影记录</button>
+          <button class="chip" data-filter="food" aria-pressed="false">街区小店</button>
+          <button class="chip" data-filter="sport" aria-pressed="false">运动健康</button>
+          <button class="chip" data-filter="neighbor" aria-pressed="false">邻里互助</button>
+        </div>
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="搜索话题、板块或街区…" aria-label="搜索社区话题">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+      </div>
+
+      <p class="filter-feedback" id="filterFeedback" role="status" aria-live="polite"></p>
+
+      <div class="cards" id="cardGrid">
+
+        <article class="card" data-cat="city" data-keywords="苏州河 夜游 老厂房 漫游 路线">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=700&q=80"
+                 alt="苏州河沿岸老厂房夜色，上海探花社区城市漫游小组的推荐路线" loading="lazy" width="700" height="438">
+            <span class="badge">城市漫游</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">探花编辑部 · 12 月 3 日更新</div>
+            <h3>苏州河沿线夜游：一条适合步行两小时的观察路线</h3>
+            <p>从老厂房改造的公共空间走到桥下夜市，沿途能看到城市更新留下的层次。小组整理了 11 个适合停留的观察点与拍照角度。</p>
+            <div class="card-actions">
+              <button class="icon-btn js-like" data-count="87">♡ <span class="n">87</span></button>
+              <button class="icon-btn js-save" aria-pressed="false">☆ 收藏</button>
+              <button class="link-btn js-copy" data-title="苏州河沿线夜游路线">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="photo" data-keywords="街头摄影 光影 弄堂 相机 记录">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=700&q=80"
+                 alt="上海弄堂午后光影，上海探花社区街头摄影小组的日常记录作品" loading="lazy" width="700" height="438">
+            <span class="badge">摄影记录</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">社区摄影组 · 12 月 2 日更新</div>
+            <h3>弄堂光影日：如何用一支定焦镜头讲清楚街区故事</h3>
+            <p>本期讨论聚焦低照度环境的曝光取舍、人物肖像的沟通方式，以及成组照片的叙事顺序，附 24 张社区成员实拍范例。</p>
+            <div class="card-actions">
+              <button class="icon-btn js-like" data-count="134">♡ <span class="n">134</span></button>
+              <button class="icon-btn js-save" aria-pressed="false">☆ 收藏</button>
+              <button class="link-btn js-copy" data-title="弄堂光影日摄影讨论">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="food" data-keywords="菜市场 早餐 小店 街区 探店">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80"
+                 alt="上海街区里的小型饮食店铺，上海探花社区街区小店话题推荐" loading="lazy" width="700" height="438">
+            <span class="badge">街区小店</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">生活观察组 · 12 月 1 日更新</div>
+            <h3>清晨六点的街区早餐：三家开了十年以上的小店</h3>
+            <p>社区成员记录了三家坚持现做现卖的老店，从营业时间、拿手品类到高峰时段排队情况，给出适合新人的到店建议。</p>
+            <div class="card-actions">
+              <button class="icon-btn js-like" data-count="61">♡ <span class="n">61</span></button>
+              <button class="icon-btn js-save" aria-pressed="false">☆ 收藏</button>
+              <button class="link-btn js-copy" data-title="街区早餐小店推荐">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="sport" data-keywords="滨江 骑行 慢跑 健身 周末">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=700&q=80"
+                 alt="滨江步道上的骑行者，上海探花社区运动健康小组的周末活动" loading="lazy" width="700" height="438">
+            <span class="badge">运动健康</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">运动组 · 11 月 30 日更新</div>
+            <h3>滨江慢跑团：不竞速、不掉队的配速约定</h3>
+            <p>我们坚持"能边跑边聊天"的配速，每周末沿江组织 5 至 8 公里轻松跑，中途设置两处补水与拉伸休息点。</p>
+            <div class="card-actions">
+              <button class="icon-btn js-like" data-count="98">♡ <span class="n">98</span></button>
+              <button class="icon-btn js-save" aria-pressed="false">☆ 收藏</button>
+              <button class="link-btn js-copy" data-title="滨江慢跑团配速约定">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="neighbor" data-keywords="邻里 互助 旧物 共享 社区志愿">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=700&q=80"
+                 alt="社区成员在公共空间交流互助信息，上海探花社区邻里互助板块" loading="lazy" width="700" height="438">
+            <span class="badge">邻里互助</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">邻里站 · 11 月 29 日更新</div>
+            <h3>换季旧物交换日：把闲置留在街区里循环</h3>
+            <p>衣物、图书、工具与绿植按类别分区摆放，全程自愿交换。活动同时开放志愿服务报名，为行动不便的邻居提供送物上门。</p>
+            <div class="card-actions">
+              <button class="icon-btn js-like" data-count="73">♡ <span class="n">73</span></button>
+              <button class="icon-btn js-save" aria-pressed="false">☆ 收藏</button>
+              <button class="link-btn js-copy" data-title="换季旧物交换日">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="city" data-keywords="独立书店 咖啡 阅读 安静 自习">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=700&q=80"
+                 alt="城市中的独立书店与阅读角，上海探花社区阅读漫游话题配图" loading="lazy" width="700" height="438">
+            <span class="badge">城市漫游</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">阅读小组 · 11 月 27 日更新</div>
+            <h3>一天走访四家独立书店：把书单读成一条路线</h3>
+            <p>以主题选书为线索串起四家小店，记录每家店的选书倾向、座位容量与安静程度，适合想在周末找地方长时间阅读的人。</p>
+            <div class="card-actions">
+              <button class="icon-btn js-like" data-count="52">♡ <span class="n">52</span></button>
+              <button class="icon-btn js-save" aria-pressed="false">☆ 收藏</button>
+              <button class="link-btn js-copy" data-title="独立书店主题路线">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="filter-feedback" id="emptyTip" role="status" aria-live="polite">没有匹配到话题，试试切换标签或更换关键词。</p>
+    </div>
+  </section>
+
+  <section id="events" aria-labelledby="events-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Community Calendar</div>
+        <h2 id="events-title">上海探花社区近期活动与资讯</h2>
+        <p>线下活动以小规模、主题清晰为原则。以下安排来自各兴趣小组的公开提案，报名前请确认时间与集合地点。</p>
+      </div>
+
+      <ol class="timeline">
+        <li>
+          <time datetime="2026-12-06">2026 年 12 月 6 日 · 周日</time>
+          <h3>老建筑外墙细节勘察团</h3>
+          <p>由城市观察组带队，两个小时步行走访并记录檐口、铁艺与门牌的细节。全程免费，不收取任何讲解费用，限额 18 人，适合对城市建成环境感兴趣的成员。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-12">2026 年 12 月 12 日 · 周六</time>
+          <h3>街区影像交流夜：一次只讲十二张照片</h3>
+          <p>每位参与者最多带十二张照片，用五分钟讲述拍摄动机与取舍。现场提供投影与灯光，鼓励新手投稿，资深成员只做建议不做评分。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-20">2026 年 12 月 20 日 · 周日</time>
+          <h3>冬季邻里互助集市</h3>
+          <p>旧物交换、图书漂流、家电小修与志愿服务报名同步开放。现场设置邻里留言墙，居民可以发布求助或提供帮助的信息。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-26">2026 年 12 月 26 日 · 周六</time>
+          <h3>年度成员故事征集启动</h3>
+          <p>面向全体成员征集"我在街区里做过的一件小事"，入选内容将整理为社区年度手册，并作为下一次线下分享会的讨论材料。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="join" aria-labelledby="join-title" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap split">
+      <div>
+        <div class="section-head" style="margin-bottom:1.2rem">
+          <div class="eyebrow">How to Join</div>
+          <h2 id="join-title">如何加入上海探花社区</h2>
+          <p>我们更看重参与质量而不是人数规模。完成下面三步，基本就能顺利开始你的第一次同城交流。</p>
+        </div>
+        <ul class="check-list">
+          <li><strong>完成基础资料与街区认证</strong>：填写常用昵称、所在街区与兴趣标签，认证只用于判断你是否属于对应片区，公开展示仅呈现街区范围。</li>
+          <li><strong>选择一个主兴趣小组</strong>：建议只选一个，先把一个小组的活动参与几次，熟悉节奏后再拓展到其他方向。</li>
+          <li><strong>阅读社区公约并完成首次发言</strong>：在小组内有目的的提问或补充一次观察，社区引导员会给出方向上的建议。</li>
+          <li><strong>报名一次线下活动</strong>：优先选择人数规模小的活动，便于与人建立稳定的长期联系。</li>
+        </ul>
+        <p style="font-size:.9rem;color:var(--ink-2);margin-top:1.2rem">
+          上海探花社区所有活动均以兴趣交流为目的，不涉及商业推广、产品代购与付费课程。如果遇到以社区名义收费的私下行为，可以通过页脚反馈入口向管理员提交情况。
+        </p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+           alt="同城兴趣小组成员围坐交流的场景，上海探花社区入门引导示意" loading="lazy" width="800" height="640">
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap" style="max-width:860px">
+      <div class="section-head">
+        <div class="eyebrow">FAQ</div>
+        <h2 id="faq-title">关于上海探花社区的常见问题</h2>
+        <p>如果你对社区定位、参与方式和内容边界还有疑问，下面这些回答能覆盖大部分新人关心的情况。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">上海探花社区和普通的同城聊天群有什么不同？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>它更像一个带秩序的同城兴趣组织。每个人有明确的兴趣标签和街区归属，讨论围绕具体主题展开，并且定期把线上讨论转化为线下的小规模探访活动，活动记录会沉淀为可查阅的内容。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">参与线下活动需要付费吗？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>绝大多数活动完全免费，也不存在报名费。若活动涉及场地或交通这类客观支出，会提前说明并采用据实分摊的方式，任何超出该范围的要求都可以直接拒绝并向管理员反馈。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">刚搬到上海、对城市还不熟悉，适合加入吗？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>非常适合。社区里相当一部分成员就是新到上海的朋友，城市漫游与街区小店两个板块提供的信息偏生活实用，比单纯的攻略清单更贴近真实的居住体验。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">我可以自己发起兴趣小组或活动吗？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>可以。提交小组申请时写清楚主题、活动形式和预期人数即可，引导员会协助你制定一个可执行的首次活动方案。我们建议首次活动控制在十人以内，方便交流。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">社区如何处理不友善或不合适的发言？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>社区设有匿名反馈入口，成员可以对具体内容提交说明。管理员会结合上下文判断，处理方式包括提醒、内容隐藏与账号权限限制。我们更倾向于先沟通再处理，但对人身攻击与骚扰保持零容忍。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="band-title">
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2 id="band-title">订阅每周街区简报</h2>
+          <p>每周一晚发送一次，内容包括本周值得参加的活动、成员精选话题与一条街区冷知识。只发一封，不做任何推销。</p>
+          <form class="band-form" id="subForm" novalidate>
+            <input type="email" id="subEmail" placeholder="填写常用邮箱，例如 name@example.com" aria-label="邮箱地址">
+            <button class="btn btn-primary" type="submit">提交订阅</button>
+          </form>
+          <p class="band-note" id="subNote" role="status" aria-live="polite">提交后将显示确认提示，你可随时通过邮件底部的链接退出。</p>
+        </div>
+        <div class="band-stats">
+          <div><b>每周 1 期</b><span>简报更新频率</span></div>
+          <div><b>8–20 人</b><span>单场活动规模</span></div>
+          <div><b>0 元</b><span>参与基础活动费用</span></div>
+          <div><b>16 区</b><span>活动覆盖范围</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>上海探花社区</h4>
+        <p>一个以兴趣为线索的上海本地同城生活交流社区，关注城市漫游、街区观察、摄影记录、运动健康与邻里互助。我们希望每一次线上讨论都有落地到现实的出口。</p>
+      </div>
+      <div>
+        <h4>社区板块</h4>
+        <a href="#pillars">社区亮点</a>
+        <a href="#topics">同城话题</a>
+        <a href="#events">活动日历</a>
+        <a href="#join">加入方式</a>
+      </div>
+      <div>
+        <h4>快速帮助</h4>
+        <a href="#faq">常见问题</a>
+        <a href="#join">新人指南</a>
+        <a href="#top">返回顶部</a>
+        <a href="#" id="reportLink">内容反馈</a>
+      </div>
+      <div>
+        <h4>内容说明</h4>
+        <p>本页面展示的活动安排、数据与观察记录用于说明社区运营方式。涉及个人信息的收集均以最小范围为原则，参与线下活动时请注意人身与财物安全。</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 上海探花社区 · 上海本地生活交流</span>
+      <span>站内关键词：上海探花社区｜上海同城交流｜本地兴趣社群</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="reportMask" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="modal">
+    <h3 id="reportTitle">内容反馈已收到</h3>
+    <p>感谢你对上海探花社区内容秩序的维护。管理员会在一个工作日内查看你提交的情况，并在必要时通过站内消息与你联系。</p>
+    <div class="close-row">
+      <button class="btn btn-primary" id="reportClose" type="button">知道了</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Mobile nav ---------- */
+  var menuBtn = document.getElementById('menuBtn');
+  var mainNav = document.getElementById('mainNav');
+  menuBtn.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- Tag filter + search ---------- */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#chipGroup .chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var feedback = document.getElementById('filterFeedback');
+  var emptyTip = document.getElementById('emptyTip');
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var text = (card.textContent + ' ' + (card.getAttribute('data-keywords')||'')).toLowerCase();
+      var okCat = (currentCat === 'all') || (cat === currentCat);
+      var okKw = kw === '' || text.indexOf(kw) !== -1;
+      var show = okCat && okKw;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    if(kw !== '' || currentCat !== 'all'){
+      feedback.classList.add('show');
+      feedback.textContent = '已筛选出 ' + visible + ' 条话题' + (kw ? '（关键词：' + kw + '）' : '') + '。';
+    } else {
+      feedback.classList.remove('show');
+    }
+    emptyTip.classList.toggle('show', visible === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentCat = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  searchBtn.addEventListener('click', function(){
+    applyFilter();
+    showToast(searchInput.value.trim() ? '已完成关键词筛选' : '已显示全部话题');
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* ---------- Like / Save / Copy ---------- */
+  document.querySelectorAll('.js-like').forEach(function(btn){
+    var base = parseInt(btn.getAttribute('data-count'), 10) || 0;
+    btn.addEventListener('click', function(){
+      var liked = btn.classList.toggle('liked');
+      var n = btn.querySelector('.n');
+      var val = liked ? base + 1 : base;
+      n.textContent = val;
+      btn.innerHTML = (liked ? '♥ ' : '♡ ') + '<span class="n">' + val + '</span>';
+      if(liked){ btn.classList.add('liked'); }
+      showToast(liked ? '已点赞，感谢你的认可' : '已取消点赞');
+    });
+  });
+
+  document.querySelectorAll('.js-save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      btn.classList.toggle('saved', !on);
+      btn.textContent = on ? '☆ 收藏' : '★ 已收藏';
+      showToast(on ? '已取消收藏' : '已加入你的收藏');
+    });
+  });
+
+  document.querySelectorAll('.js-copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var title = btn.getAttribute('data-title') || '话题';
+      var link = location.href.split('#')[0] + '#topics';
+      var done = function(){ showToast('「' + title + '」链接已复制'); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(done).catch(done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = link; document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); }catch(e){}
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+  });
+
+  /* ---------- FAQ accordion ---------- */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var panel = q.nextElementSibling;
+      var open = q.getAttribute('aria-expanded') === 'true';
+      q.setAttribute('aria-expanded', open ? 'false' : 'true');
+      panel.style.maxHeight = open ? '0px' : (panel.scrollHeight + 'px');
+    });
+  });
+
+  /* ---------- Subscribe form ---------- */
+  var subForm = document.getElementById('subForm');
+  var subEmail = document.getElementById('subEmail');
+  var subNote = document.getElementById('subNote');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = subEmail.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    if(!ok){
+      subNote.textContent = '邮箱格式看起来不正确，请检查后再提交。';
+      subNote.style.color = '#ffd28a';
+      subEmail.focus();
+      return;
+    }
+    subNote.textContent = '订阅成功，已为 ' + val + ' 加入每周街区简报名单。';
+    subNote.style.color = '#bfe9e2';
+    subEmail.value = '';
+    showToast('订阅成功，下一期简报将发送至你的邮箱');
+  });
+
+  /* ---------- Report modal ---------- */
+  var mask = document.getElementById('reportMask');
+  document.getElementById('reportLink').addEventListener('click', function(e){
+    e.preventDefault();
+    mask.classList.add('show');
+  });
+  document.getElementById('reportClose').addEventListener('click', function(){
+    mask.classList.remove('show');
+  });
+  mask.addEventListener('click', function(e){
+    if(e.target === mask){ mask.classList.remove('show'); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ mask.classList.remove('show'); }
+  });
+
+  /* ---------- Back to top ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---------- Active nav on scroll ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav.main-nav a'));
+  var sections = navLinks.map(function(a){
+    var id = a.getAttribute('href');
+    return id && id.charAt(0) === '#' ? document.querySelector(id) : null;
+  });
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 140;
+    var idx = 0;
+    sections.forEach(function(sec, i){
+      if(sec && sec.offsetTop <= pos) idx = i;
+    });
+    navLinks.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }, {passive:true});
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "上海探花社区",
+      "alternateName": "上海同城生活交流社区",
+      "url": "https://www.shanghaitanhua.example/",
+      "inLanguage": "zh-CN",
+      "description": "上海探花社区是面向上海本地的同城生活交流平台，汇聚城市漫游、兴趣社群、邻里互助与线下活动资讯。"
+    },
+    {
+      "@type": "Organization",
+      "name": "上海探花社区",
+      "url": "https://www.shanghaitanhua.example/",
+      "description": "以兴趣为线索的上海本地同城生活交流社区，关注城市漫游、街区观察、摄影记录、运动健康与邻里互助。",
+      "areaServed": {
+        "@type": "City",
+        "name": "上海"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "community support",
+        "availableLanguage": "zh-CN"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "上海探花社区和普通的同城聊天群有什么不同？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "它更像一个带秩序的同城兴趣组织，成员有明确的兴趣标签和街区归属，讨论围绕具体主题展开，并定期把线上讨论转化为线下小规模探访活动。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "参与线下活动需要付费吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "绝大多数活动完全免费，不存在报名费。涉及场地或交通的客观支出会提前说明并据实分摊。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "刚搬到上海、对城市还不熟悉，适合加入吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "非常适合。城市漫游与街区小店板块提供偏生活实用的信息，更贴近真实居住体验。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+  </html>
